@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>人生設計図 | なかやん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sumi:#13151d;        /* 墨 背景 */
+  --koniro:#1c2030;      /* 紺青 カード */
+  --koniro2:#232840;     /* 紺青 明 */
+  --line:#2e3450;        /* 罫線 */
+  --getsuhaku:#ece6d6;   /* 月白 文字 */
+  --usuzumi:#8d93a8;     /* 薄墨 補助文字 */
+  --kogane:#d8a84e;      /* 黄金 アクセント */
+  --kogane-dim:rgba(216,168,78,.14);
+  --hi:#c9594b;          /* 緋 マイナス */
+  --wakatake:#62b08d;    /* 若竹 プラス */
+  --serif:'Shippori Mincho',serif;
+  --sans:'Zen Kaku Gothic New',-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{background:var(--sumi);color:var(--getsuhaku);font-family:var(--sans);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+
+/* ===== ヘッダー ===== */
+header{padding:28px 0 8px;display:flex;align-items:flex-start;gap:14px}
+.tate{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.35em;color:var(--kogane);border-right:1px solid var(--line);padding-right:10px;height:86px}
+.h-main h1{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:.06em;line-height:1.3}
+.h-main .sub{font-size:11.5px;color:var(--usuzumi);margin-top:4px;letter-spacing:.08em}
+.moon{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kogane);box-shadow:0 0 12px rgba(216,168,78,.7);margin-right:7px;vertical-align:1px}
+
+/* ===== 託宣（hero） ===== */
+.takusen{background:linear-gradient(160deg,var(--koniro2),var(--koniro) 70%);border:1px solid var(--line);border-radius:16px;padding:22px 20px 18px;margin-top:14px;position:relative;overflow:hidden}
+.takusen::after{content:"";position:absolute;top:-46px;right:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(216,168,78,.16),transparent 65%)}
+.takusen .label{font-size:11px;letter-spacing:.3em;color:var(--kogane);font-family:var(--serif);font-weight:700;margin-bottom:8px}
+.takusen .verdict{font-family:var(--serif);font-weight:800;font-size:24px;line-height:1.55;letter-spacing:.02em}
+.takusen .verdict em{font-style:normal;color:var(--kogane);font-size:30px}
+.takusen .verdict2{font-family:var(--serif);font-size:14.5px;color:var(--usuzumi);margin-top:8px;line-height:1.7}
+.takusen .verdict2 b{color:var(--getsuhaku);font-weight:700}
+
+/* ===== KPI 三連 ===== */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--koniro);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.kpi .k-label{font-size:10.5px;color:var(--usuzumi);letter-spacing:.05em}
+.kpi .k-value{font-family:var(--serif);font-weight:800;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .k-unit{font-size:11px;color:var(--usuzumi);font-weight:500}
+
+/* ===== セクション見出し ===== */
+.sec-title{display:flex;align-items:center;gap:10px;margin:30px 0 12px}
+.sec-title .t{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.12em}
+.sec-title .rule{flex:1;height:1px;background:var(--line)}
+.sec-title .note{font-size:11px;color:var(--usuzumi)}
+
+/* ===== ツマミ（スライダー） ===== */
+.tsumami{background:var(--koniro);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.sl{padding:14px 0;border-bottom:1px solid rgba(46,52,80,.6)}
+.sl:last-child{border-bottom:none}
+.sl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sl-name{font-size:13.5px;font-weight:500}
+.sl-name .hint{font-size:10.5px;color:var(--usuzumi);margin-left:6px;font-weight:400}
+.sl-val{font-family:var(--serif);font-weight:800;font-size:19px;color:var(--kogane);font-variant-numeric:tabular-nums}
+.sl-val .u{font-size:11px;color:var(--usuzumi);font-family:var(--sans);font-weight:500;margin-left:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--kogane) var(--p,50%),#30364f var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--getsuhaku);border:3px solid var(--kogane);margin-top:-9.5px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#30364f}
+input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--kogane)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--getsuhaku);border:3px solid var(--kogane)}
+
+/* ===== 内訳（取られるもん） ===== */
+.uchiwake{background:var(--koniro);border:1px solid var(--line);border-radius:14px;padding:16px;font-variant-numeric:tabular-nums}
+.u-row{display:flex;justify-content:space-between;padding:7px 0;font-size:13.5px;border-bottom:1px dashed rgba(46,52,80,.55)}
+.u-row:last-of-type{border-bottom:none}
+.u-row .n{color:var(--usuzumi)}
+.u-row .v{font-weight:700}
+.u-row.minus .v{color:var(--hi)}
+.u-row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:11px;font-size:15px}
+.u-row.total .n{color:var(--getsuhaku);font-weight:700}
+.u-row.total .v{font-family:var(--serif);font-weight:800;font-size:20px;color:var(--wakatake)}
+.u-sub{font-size:11px;color:var(--usuzumi);margin-top:8px;line-height:1.6}
+
+/* ===== グラフ ===== */
+.chart-card{background:var(--koniro);border:1px solid var(--line);border-radius:14px;padding:16px 10px 8px}
+#chart{width:100%;display:block}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:8px 0 6px;font-size:11px;color:var(--usuzumi)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* ===== 節目 ===== */
+.fushime{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.f-card{background:var(--koniro);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.f-card .f-l{font-size:11px;color:var(--usuzumi)}
+.f-card .f-v{font-family:var(--serif);font-weight:800;font-size:21px;margin-top:2px;color:var(--kogane);font-variant-numeric:tabular-nums}
+.f-card .f-v.green{color:var(--wakatake)}
+.f-card .f-v .u{font-size:11px;color:var(--usuzumi);font-family:var(--sans);font-weight:500}
+
+footer{text-align:center;margin-top:34px;color:var(--usuzumi);font-size:10.5px;letter-spacing:.1em;line-height:1.9}
+footer .f-mark{font-family:var(--serif);color:var(--kogane);letter-spacing:.3em;font-size:11px}
+@media(max-width:380px){.takusen .verdict{font-size:21px}.takusen .verdict em{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="tate">人生設計図</div>
+  <div class="h-main">
+    <h1><span class="moon"></span>自由の現在地</h1>
+    <div class="sub">一人親方・なかやん専用シミュレーター ｜ 青色65万控除・建設国保ベース</div>
+  </div>
+</header>
+
+<div class="takusen">
+  <div class="label">託 宣</div>
+  <div class="verdict" id="verdict">—</div>
+  <div class="verdict2" id="verdict2">—</div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="k-label">月の手取り</div><div class="k-value" id="kpi-tedori">—</div></div>
+  <div class="kpi"><div class="k-label">月の投資余力</div><div class="k-value" id="kpi-invest">—</div></div>
+  <div class="kpi"><div class="k-label">実効税負担</div><div class="k-value" id="kpi-rate">—</div></div>
+</div>
+
+<div class="sec-title"><span class="t">ツマミ</span><span class="rule"></span><span class="note">動かすと全部が即変わる</span></div>
+<div class="tsumami">
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">事業所得<span class="hint">売上−経費（青色控除前）</span></span><span class="sl-val"><span id="v-shotoku">400</span><span class="u">万円/年</span></span></div>
+    <input type="range" id="s-shotoku" min="150" max="700" step="10" value="400">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">生活費<span class="hint">家6万＋固定費＋PayPay込み</span></span><span class="sl-val"><span id="v-seikatsu">14</span><span class="u">万円/月</span></span></div>
+    <input type="range" id="s-seikatsu" min="8" max="30" step="0.5" value="14">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">道具を置く歳<span class="hint">事業所得が0になる年齢</span></span><span class="sl-val"><span id="v-retire">65</span><span class="u">歳</span></span></div>
+    <input type="range" id="s-retire" min="42" max="75" step="1" value="65">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">想定利回り<span class="hint">インデックス長期なら4〜5%が目安</span></span><span class="sl-val"><span id="v-rimawari">5.0</span><span class="u">%/年</span></span></div>
+    <input type="range" id="s-rimawari" min="0" max="8" step="0.5" value="5">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">隠居後の生活費<span class="hint">道具を置いた後の月支出</span></span><span class="sl-val"><span id="v-rseikatsu">16</span><span class="u">万円/月</span></span></div>
+    <input type="range" id="s-rseikatsu" min="8" max="30" step="0.5" value="16">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">年金（65歳〜）<span class="hint">国民年金＋付加など想定</span></span><span class="sl-val"><span id="v-nenkin">6.5</span><span class="u">万円/月</span></span></div>
+    <input type="range" id="s-nenkin" min="0" max="15" step="0.5" value="6.5">
+  </div>
+  <div class="sl">
+    <div class="sl-head"><span class="sl-name">高配当寄せ<span class="hint">新規積立のうち高配当株に回す割合</span></span><span class="sl-val"><span id="v-haito">30</span><span class="u">%</span></span></div>
+    <input type="range" id="s-haito" min="0" max="100" step="5" value="30">
+  </div>
+</div>
+
+<div class="sec-title"><span class="t">取られるもんの内訳</span><span class="rule"></span><span class="note">年間・概算</span></div>
+<div class="uchiwake" id="uchiwake"></div>
+
+<div class="sec-title"><span class="t">資産の行く末</span><span class="rule"></span><span class="note">41歳 → 90歳</span></div>
+<div class="chart-card">
+  <svg id="chart" viewBox="0 0 640 330" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="legend">
+    <span><i style="background:var(--kogane)"></i>総資産</span>
+    <span><i style="background:var(--wakatake)"></i>配当月収（右軸）</span>
+    <span><i style="background:#5a628a;height:1px;border-top:2px dashed #5a628a;background:none"></i>道具を置く歳</span>
+  </div>
+</div>
+
+<div class="fushime">
+  <div class="f-card"><div class="f-l">🏯 資産1億 到達</div><div class="f-v" id="f-oku">—</div></div>
+  <div class="f-card"><div class="f-l">🌙 配当月10万 到達</div><div class="f-v" id="f-haito">—</div></div>
+  <div class="f-card"><div class="f-l">⛩️ 道具を置く時の資産</div><div class="f-v" id="f-retire">—</div></div>
+  <div class="f-card"><div class="f-l">🕯️ 90歳時点の資産</div><div class="f-v" id="f-90">—</div></div>
+</div>
+
+<footer>
+  数字は概算。税制・国保料は変わるもんなので毎年点検。<br>
+  <span class="f-mark">— 資産は盾、自由は刃 —</span><br>
+  HAMMER &amp; CHISEL / なかやん
+</footer>
+
+</div>
+
+<script>
+// ====== 固定の前提（なかやんの実数ベース） ======
+var AGE_NOW = 41;
+var AGE_END = 90;
+var ASSET_NOW = 2190;            // 万円（マネフォ1839万＋金170g≒350万）
+var DIV_ASSET_NOW = 557;         // 万円 高配当株 現在値
+var DIV_YIELD = 0.042;           // 配当利回り 4.2%
+var KEIHI_RATE = 0.215;          // 経費率（売上に対して）2025実績
+var SHAHO_BASE = 50.7;           // 万円/年 建設国保25.8＋国民年金20.4＋介護4.6
+var PENSION_AGE = 65;
+
+// ====== 税金計算（万円単位、年間） ======
+function calcTax(shotoku){ // shotoku: 事業所得（青色控除前）万円
+  var aoiro = Math.min(65, shotoku);
+  var shaho = SHAHO_BASE;
+  // 所得税：課税所得 = 所得 - 青色 - 社保 - 基礎58
+  var kazei = Math.max(0, shotoku - aoiro - shaho - 58);
+  var k = kazei * 10000;
+  var sz;
+  if(k<=1950000) sz = k*0.05;
+  else if(k<=3300000) sz = k*0.10 - 97500;
+  else if(k<=6950000) sz = k*0.20 - 427500;
+  else if(k<=9000000) sz = k*0.23 - 636000;
+  else sz = k*0.33 - 1536000;
+  var shotokuzei = sz*1.021/10000;
+  // 住民税：基礎43万、税率10%＋均等割0.5
+  var jkazei = Math.max(0, shotoku - aoiro - shaho - 43);
+  var juminzei = jkazei*0.10 + 0.5;
+  // 個人事業税：第1種5%、控除290万（青色65万は効かない）
+  var jigyozei = Math.max(0, shotoku - 290) * 0.05;
+  // 消費税 簡易課税 第3種（みなし仕入70%）：売上 = 所得/(1-経費率)
+  var uriage = shotoku / (1 - KEIHI_RATE);
+  var shohizei = uriage * (10/110) * 0.30;
+  var total = shotokuzei + juminzei + jigyozei + shohizei + shaho;
+  return {
+    shotokuzei: shotokuzei, juminzei: juminzei, jigyozei: jigyozei,
+    shohizei: shohizei, shaho: shaho, total: total,
+    tedori: shotoku - total, uriage: uriage
+  };
+}
+
+// ====== シミュレーション ======
+function simulate(p){
+  var rows = [];
+  var asset = ASSET_NOW;
+  var divAsset = DIV_ASSET_NOW;
+  var tax = calcTax(p.shotoku);
+  var investYear = Math.max(0, tax.tedori - p.seikatsu*12);
+  var okuAge = null, haitoAge = null, retireAsset = null, dieAge = null;
+  for(var age=AGE_NOW; age<=AGE_END; age++){
+    var divMonth = divAsset * DIV_YIELD / 12;  // 万円/月
+    rows.push({age:age, asset:asset, divMonth:divMonth});
+    if(okuAge===null && asset>=10000) okuAge = age;
+    if(haitoAge===null && divMonth>=10) haitoAge = age;
+    if(age===p.retire) retireAsset = asset;
+    // 1年すすめる
+    var growth = asset * p.r;
+    var flow;
+    if(age < p.retire){
+      flow = investYear;
+      divAsset = divAsset*(1+p.r*0.6) + investYear*p.haito; // 高配当側は値上がり控えめ
+    } else {
+      var pension = (age>=PENSION_AGE) ? p.nenkin*12 : 0;
+      flow = pension - p.rseikatsu*12; // 配当は利回りrに含まれる前提（二重計上しない）
+      divAsset = divAsset*(1+p.r*0.3);
+    }
+    asset = asset + growth + flow;
+    if(asset<=0 && dieAge===null){ dieAge = age+1; asset = 0; }
+    divAsset = Math.min(divAsset, asset);
+  }
+  if(retireAsset===null) retireAsset = asset;
+  return {rows:rows, tax:tax, investYear:investYear, okuAge:okuAge, haitoAge:haitoAge, retireAsset:retireAsset, dieAge:dieAge, last:rows[rows.length-1]};
+}
+
+// ====== 表示 ======
+function fmtMan(v){ // 万円 → 表示
+  if(v>=10000) return (v/10000).toFixed(2).replace(/\.?0+$/,'') + '億';
+  return Math.round(v).toLocaleString() + '万';
+}
+function getParams(){
+  return {
+    shotoku: +document.getElementById('s-shotoku').value,
+    seikatsu: +document.getElementById('s-seikatsu').value,
+    retire: +document.getElementById('s-retire').value,
+    r: +document.getElementById('s-rimawari').value/100,
+    rseikatsu: +document.getElementById('s-rseikatsu').value,
+    nenkin: +document.getElementById('s-nenkin').value,
+    haito: +document.getElementById('s-haito').value/100
+  };
+}
+function render(){
+  var p = getParams();
+  // スライダー表示値＆トラック塗り
+  document.getElementById('v-shotoku').textContent = p.shotoku;
+  document.getElementById('v-seikatsu').textContent = p.seikatsu;
+  document.getElementById('v-retire').textContent = p.retire;
+  document.getElementById('v-rimawari').textContent = (p.r*100).toFixed(1);
+  document.getElementById('v-rseikatsu').textContent = p.rseikatsu;
+  document.getElementById('v-nenkin').textContent = p.nenkin;
+  document.getElementById('v-haito').textContent = Math.round(p.haito*100);
+  ['s-shotoku','s-seikatsu','s-retire','s-rimawari','s-rseikatsu','s-nenkin','s-haito'].forEach(function(id){
+    var el = document.getElementById(id);
+    var pct = (el.value - el.min)/(el.max - el.min)*100;
+    el.style.setProperty('--p', pct+'%');
+  });
+
+  var sim = simulate(p);
+  var t = sim.tax;
+
+  // KPI
+  document.getElementById('kpi-tedori').innerHTML = (t.tedori/12).toFixed(1) + '<span class="k-unit">万/月</span>';
+  document.getElementById('kpi-invest').innerHTML = (sim.investYear/12).toFixed(1) + '<span class="k-unit">万/月</span>';
+  document.getElementById('kpi-rate').innerHTML = Math.round(t.total/p.shotoku*100) + '<span class="k-unit">%</span>';
+
+  // 託宣
+  var v1, v2;
+  if(sim.dieAge){
+    v1 = 'この設定やと、<em>' + sim.dieAge + '歳</em>で資産が尽きる。';
+    v2 = '隠居後の生活費か、道具を置く歳を見直すと変わる。<b>ツマミを回して</b>確かめてみ。';
+  } else if(sim.okuAge && sim.okuAge <= p.retire){
+    v1 = 'このままなら、<em>' + sim.okuAge + '歳</em>で資産1億。';
+    v2 = p.retire + '歳で道具を置いても、90歳時点で <b>' + fmtMan(sim.last.asset) + '円</b> 残る。資産は尽きん。';
+  } else if(sim.okuAge){
+    v1 = '<em>' + p.retire + '歳</em>で道具を置いて、資産は尽きん。';
+    v2 = '1億には隠居後の <b>' + sim.okuAge + '歳</b> で到達。90歳時点で <b>' + fmtMan(sim.last.asset) + '円</b>。';
+  } else {
+    v1 = '<em>' + p.retire + '歳</em>で道具を置いても、資産は尽きん。';
+    v2 = '90歳時点で <b>' + fmtMan(sim.last.asset) + '円</b> 残る。自由は守られとる。';
+  }
+  document.getElementById('verdict').innerHTML = v1;
+  document.getElementById('verdict2').innerHTML = v2;
+
+  // 内訳
+  var u = '';
+  u += '<div class="u-row"><span class="n">想定売上（経費率21.5%換算）</span><span class="v">' + Math.round(t.uriage) + '万</span></div>';
+  u += '<div class="u-row"><span class="n">事業所得</span><span class="v">' + p.shotoku + '万</span></div>';
+  u += '<div class="u-row minus"><span class="n">所得税（青色65万・基礎控除後）</span><span class="v">−' + t.shotokuzei.toFixed(1) + '万</span></div>';
+  u += '<div class="u-row minus"><span class="n">住民税</span><span class="v">−' + t.juminzei.toFixed(1) + '万</span></div>';
+  u += '<div class="u-row minus"><span class="n">個人事業税</span><span class="v">−' + t.jigyozei.toFixed(1) + '万</span></div>';
+  u += '<div class="u-row minus"><span class="n">消費税（簡易課税・3種）</span><span class="v">−' + t.shohizei.toFixed(1) + '万</span></div>';
+  u += '<div class="u-row minus"><span class="n">社会保険（建設国保・年金・介護）</span><span class="v">−' + t.shaho.toFixed(1) + '万</span></div>';
+  u += '<div class="u-row total"><span class="n">年間手取り</span><span class="v">' + t.tedori.toFixed(0) + '万円</span></div>';
+  u += '<div class="u-sub">手取り率 ' + Math.round(t.tedori/p.shotoku*100) + '%（例の「3割引かれる」ルールの精密版）。生活費 年' + Math.round(p.seikatsu*12) + '万を引いて、投資余力は 年' + Math.round(sim.investYear) + '万。</div>';
+  document.getElementById('uchiwake').innerHTML = u;
+
+  // 節目
+  document.getElementById('f-oku').innerHTML = sim.okuAge ? sim.okuAge + '<span class="u">歳</span>' : '届かん';
+  document.getElementById('f-haito').innerHTML = sim.haitoAge ? sim.haitoAge + '<span class="u">歳</span>' : '届かん';
+  document.getElementById('f-retire').innerHTML = fmtMan(sim.retireAsset) + '<span class="u">円</span>';
+  var f90 = document.getElementById('f-90');
+  f90.innerHTML = fmtMan(sim.last.asset) + '<span class="u">円</span>';
+  f90.className = sim.dieAge ? 'f-v' : 'f-v green';
+  if(sim.dieAge) f90.style.color = 'var(--hi)'; else f90.style.color = '';
+
+  drawChart(sim, p);
+  save(p);
+}
+
+// ====== SVGグラフ ======
+function drawChart(sim, p){
+  var svg = document.getElementById('chart');
+  var W=640, H=330, L=58, R=46, T=18, B=34;
+  var pw = W-L-R, ph = H-T-B;
+  var rows = sim.rows;
+  var maxAsset = 0, maxDiv = 12;
+  rows.forEach(function(r){ if(r.asset>maxAsset) maxAsset=r.asset; if(r.divMonth>maxDiv) maxDiv=r.divMonth; });
+  maxAsset = Math.max(maxAsset*1.08, 3000);
+  function x(age){ return L + (age-AGE_NOW)/(AGE_END-AGE_NOW)*pw; }
+  function yA(v){ return T + ph - Math.max(0,v)/maxAsset*ph; }
+  function yD(v){ return T + ph - Math.min(v,maxDiv)/maxDiv*ph; }
+
+  var s = '';
+  // グリッド＆左軸（資産）
+  var steps = maxAsset>12000 ? 5000 : (maxAsset>6000 ? 2000 : 1000);
+  for(var g=0; g<=maxAsset; g+=steps){
+    s += '<line x1="'+L+'" y1="'+yA(g)+'" x2="'+(W-R)+'" y2="'+yA(g)+'" stroke="#262b42" stroke-width="1"/>';
+    s += '<text x="'+(L-7)+'" y="'+(yA(g)+4)+'" fill="#8d93a8" font-size="10.5" text-anchor="end" font-family="sans-serif">'+(g>=10000?(g/10000)+'億':(g>0?g+'万':'0'))+'</text>';
+  }
+  // 右軸（配当）
+  [0,5,10].concat(maxDiv>12?[Math.round(maxDiv)]:[]).forEach(function(d){
+    s += '<text x="'+(W-R+7)+'" y="'+(yD(d)+4)+'" fill="#4d7a64" font-size="10.5" text-anchor="start" font-family="sans-serif">'+d+'万</text>';
+  });
+  // X軸
+  for(var a=45; a<=AGE_END; a+=5){
+    s += '<text x="'+x(a)+'" y="'+(H-12)+'" fill="#8d93a8" font-size="10.5" text-anchor="middle" font-family="sans-serif">'+a+'</text>';
+  }
+  // 1億ライン
+  if(maxAsset>=10000){
+    s += '<line x1="'+L+'" y1="'+yA(10000)+'" x2="'+(W-R)+'" y2="'+yA(10000)+'" stroke="#d8a84e" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>';
+    s += '<text x="'+(L+4)+'" y="'+(yA(10000)-5)+'" fill="#d8a84e" font-size="10.5" font-family="serif" opacity=".9">一億</text>';
+  }
+  // 引退ライン
+  var rx = x(p.retire);
+  s += '<line x1="'+rx+'" y1="'+T+'" x2="'+rx+'" y2="'+(T+ph)+'" stroke="#5a628a" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  s += '<text x="'+rx+'" y="'+(T-4)+'" fill="#8d93a8" font-size="10.5" text-anchor="middle" font-family="sans-serif">道具を置く</text>';
+
+  // 資産エリア＋ライン
+  var dArea = 'M'+x(AGE_NOW)+','+(T+ph);
+  var dLine = '';
+  rows.forEach(function(r,i){
+    var px = x(r.age), py = yA(r.asset);
+    dArea += ' L'+px+','+py;
+    dLine += (i===0?'M':'L')+px+','+py;
+  });
+  dArea += ' L'+x(AGE_END)+','+(T+ph)+' Z';
+  s += '<path d="'+dArea+'" fill="url(#goldGrad)"/>';
+  s += '<defs><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8a84e" stop-opacity=".30"/><stop offset="1" stop-color="#d8a84e" stop-opacity=".02"/></linearGradient></defs>';
+  s += '<path d="'+dLine+'" fill="none" stroke="#d8a84e" stroke-width="2.5" stroke-linejoin="round"/>';
+
+  // 配当ライン
+  var dDiv = '';
+  rows.forEach(function(r,i){ dDiv += (i===0?'M':'L')+x(r.age)+','+yD(r.divMonth); });
+  s += '<path d="'+dDiv+'" fill="none" stroke="#62b08d" stroke-width="1.8" stroke-dasharray="1 0" opacity=".9"/>';
+
+  // 1億到達マーカー（月）
+  if(sim.okuAge){
+    var mx=x(sim.okuAge), my=yA(10000);
+    s += '<circle cx="'+mx+'" cy="'+my+'" r="6" fill="#13151d" stroke="#d8a84e" stroke-width="2"/>';
+    s += '<circle cx="'+mx+'" cy="'+my+'" r="2.5" fill="#d8a84e"/>';
+  }
+  svg.innerHTML = s;
+}
+
+// ====== 保存・復元 ======
+function save(p){ try{ localStorage.setItem('jinsei-v1', JSON.stringify(p)); }catch(e){} }
+function load(){
+  try{
+    var s = localStorage.getItem('jinsei-v1');
+    if(!s) return;
+    var p = JSON.parse(s);
+    if(p.shotoku) document.getElementById('s-shotoku').value = p.shotoku;
+    if(p.seikatsu) document.getElementById('s-seikatsu').value = p.seikatsu;
+    if(p.retire) document.getElementById('s-retire').value = p.retire;
+    if(p.r!=null) document.getElementById('s-rimawari').value = p.r*100;
+    if(p.rseikatsu) document.getElementById('s-rseikatsu').value = p.rseikatsu;
+    if(p.nenkin!=null) document.getElementById('s-nenkin').value = p.nenkin;
+    if(p.haito!=null) document.getElementById('s-haito').value = p.haito*100;
+  }catch(e){}
+}
+['s-shotoku','s-seikatsu','s-retire','s-rimawari','s-rseikatsu','s-nenkin','s-haito'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', render);
+});
+load();
+render();
+</script>
+</body>
+</html>
